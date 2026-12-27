@@ -36,7 +36,7 @@
   <body>
     <a id="back" href="./">← Back to the app</a>
     <h1>Voice samples</h1>
-    <p class="note">Tap a name to listen, and tap it again to stop. Heart can be chosen in Settings.</p>
+    <p class="note">Tap a name to listen, and tap it again to stop. Heart and Emma can be chosen in Settings.</p>
     <p class="note" id="problem" role="status"></p>
     <ul id="voices"></ul>
     <h2>Sentences</h2>
@@ -62,7 +62,7 @@
         { id: 'heart', name: 'Heart', about: 'American woman' },
         { id: 'bella', name: 'Bella', about: 'American woman, only here' },
         { id: 'michael', name: 'Michael', about: 'American man, only here' },
-        { id: 'emma', name: 'Emma', about: 'British woman, only here' },
+        { id: 'emma', name: 'Emma', about: 'British woman' },
       ];
       const TEXTS = [
         ...SENTENCES.map((text, i) => ({ text, id: `s${i}`, place: 'sentences' })),
