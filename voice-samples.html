@@ -89,6 +89,9 @@
         if (window.speechSynthesis) speechSynthesis.cancel();
         mark();
       };
+      // The voices of the app in another window stop these, and the other way round
+      const channel = new BroadcastChannel('voice');
+      channel.onmessage = stop;
       const fail = () => {
         stop();
         $('problem').textContent = 'This sample could not be played. Check the internet connection and try again.';
@@ -129,6 +132,7 @@
           stop();
           $('problem').textContent = '';
           if (wasActive) return;
+          channel.postMessage('start');
           active = button;
           queue = [...sounds];
           next();
